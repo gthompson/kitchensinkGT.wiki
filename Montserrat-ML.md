@@ -2,12 +2,14 @@
 
 ## Overview
 
-To conduct supervised machine learning, we need to prepare a set of labelled events. The Montserrat seismic event catalog is stored as a Seisan database, but event classifications are unreliable, which is the main motivation for attempting supervised learning. Since a Seisan event database is awkward to work with, we first convert it to a more convenient format for Python. We take 3 main steps:
-1. Convert Seisan database to ObsPy & pandas friendly formats.
-1. Compute metrics on each waveform.
-1. Reclassify events to build a list of events with verified classifications.
+To conduct supervised machine learning, we need to prepare a set of labelled events. The Montserrat seismic event catalog is stored as a Seisan database, and events were classified (labelled) by Montserrat Volcano Observatory (MVO) generally as teleseism (D), regional (R), volcano-tectonic earthquake (t), hybrid earthquake (h), long-period earthquake (l), and rockfall (r). But MVO event classifications are unreliable (I say this as someone who originally classified many of those events while at MVO, 1996-2004), which is the main motivation for attempting supervised learning. Since a Seisan event database (400,000 metadata files in Nordic format plus 400,000 corresponding waveform files, and response metadata) is awkward to work with, we first convert it to a more convenient format for Python. We take 3 main steps:
+1. **Convert Seisan database to ObsPy & pandas friendly formats**. Data QC and instrument correction is performed also.
+1. **Compute metrics on each waveform**. From this, a statistical fingerprint is created for each event class. These fingerprints are used in the next step.
+1. **Iteratively select equal numbers of events of each class & verify or relabel them**. At each iteration, the new information is used to recalculate the fingerprints. This is a primitive form of "active learning", i.e. trying to find the best set of events to manually label to train a Random Forest.
 
-## Converting Seisan database to ObsPy and Pandas
+Beyond this, a goal is to label at least 100 events of each class for each phase/pause of the eruption (e.g. breakpoints at Jan 1992, Jul 1995, Mar 1998, Nov 1999, Aug 2003, etc.) and for each year of the eruption. This would then allow evolution of events to be studied. But first, I will just construct a single model for the entire dataset.
+
+## 1. Convert Seisan database to ObsPy and Pandas friendly formats
 
 This includes:
 1. Converting Seisan waveform (WAV) files to MiniSEED.
@@ -28,9 +30,9 @@ This includes:
 
 07_correct_seisandb: attempt to apply instrument corrections from stationXML files to translate traces from WAV files. by default, omit any traces that have quality=0. by default, only retain corrected traces. optionally save them as MSEED or Pickle files. update the standard Miniseed metrics.
 
-## Computing metrics
+## 2. Compute metrics on each waveform
 
-10_seisandb_ampengfft: compute various amplitude, energy and frequency metrics. this updates Trace.stats.metrics. 
+10_seisandb_ampengfft: compute various amplitude, energy and frequency metrics. This updates Trace.stats.metrics. 
 
 11_seisandb_detectevents: optionally detect events within each WAV file. 
 
