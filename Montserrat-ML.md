@@ -2,7 +2,15 @@
 
 ## Overview
 
-To conduct supervised machine learning, we need to prepare a set of labelled events. The Montserrat seismic event catalog is stored as a Seisan database, and events were classified (labelled) by Montserrat Volcano Observatory (MVO) generally as teleseism (D), regional (R), volcano-tectonic earthquake (t), hybrid earthquake (h), long-period earthquake (l), and rockfall (r). But MVO event classifications are unreliable (I say this as someone who originally classified many of those events while at MVO, 1996-2004), which is the main motivation for attempting supervised learning. Since a Seisan event database (400,000 metadata files in Nordic format plus 400,000 corresponding waveform files, and response metadata) is awkward to work with, we first convert it to a more convenient format for Python. We take 3 main steps:
+To conduct supervised machine learning, we need to prepare a set of labelled events. The Montserrat seismic event catalog is stored as a Seisan database, and events were classified (labelled) by Montserrat Volcano Observatory (MVO) generally as:
+* teleseism (D), 
+* regional (R), 
+* volcano-tectonic earthquake (t), 
+* hybrid earthquake (h), 
+* long-period earthquake (l), and 
+* rockfall (r). 
+
+But MVO event classifications are unreliable (I say this as someone who originally classified many of those events while at MVO, 1996-2004), which is the main motivation for attempting supervised learning. Since a Seisan event database (400,000 metadata files in Nordic format plus 400,000 corresponding waveform files, and response metadata) is awkward to work with, we first convert it to a more convenient format for Python. We take 3 main steps:
 1. **Convert Seisan database to ObsPy & pandas friendly formats**. Data QC and instrument correction is performed also.
 1. **Compute metrics on each waveform**. From this, a statistical fingerprint is created for each event class. These fingerprints are used in the next step.
 1. **Iteratively select equal numbers of events of each class & verify or relabel them**. At each iteration, the new information is used to recalculate the fingerprints. This is a primitive form of "active learning", i.e. trying to find the best set of events to manually label to train a Random Forest.
