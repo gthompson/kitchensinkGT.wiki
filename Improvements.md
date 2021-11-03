@@ -1,10 +1,10 @@
 ## Improvements
 
 * SeisanDB to Pickle/CSV:
-*> Extract station and volcano coordinates too.
+>* Extract station and volcano coordinates too.
 
 * Metrics:
-*> Should a stronger high pass filter be used?
+>* Should a stronger high pass filter be used?
 >* I could use peak amplitudes across the network. Perhaps by running ASL on that. Only because MBLG is so often much larger than other traces for rockfalls, but not necessary for earthquakes.
 >* Spectrograms are often taken to be the most useful metric, since they combine amplitude, phase, frequency and time. Is there a way to include them, given that window length changes and start/end of event within time window is unknown?
 >* some "magnitude" of each event might be useful too, e.g. from energy-magnitude scale.
