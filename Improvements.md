@@ -28,6 +28,7 @@
 > * Need to keep the work I have done. So need a mechanism that can easily update metrics, and transfer information from previously reviewed events.
 
 * Event review/labelling:
+>* Implement an interface more like eev (use MATLAB?) to navigate between events more easily? I may have already implemented skipping back or forwards one event, and this may be enough.
 >* 3-D traces should be included in the visual reclassification.
 >* A mechanism needs adding to deselect/weight out visually poor traces, rather than do this only at the event level. Those would then be removed from the corresponding tracesdf CSV file.
 >* Do I need a stronger filter for visual classification?
@@ -36,6 +37,9 @@
 
 * Choosing events:
 >* It might be best to focus on events before the dome collapsing phase, as those are predominantly just earthquakes. However, we have only the ASN for that time period, and those data clip.
+
+* Splitting events:
+>* A separate process needs to be divised for splitting marked events. Run processWAV to get updated metrics.
 
 Ensure I save the subclass models each time, so workflow could be:
 * Choose number of events for model.
@@ -52,3 +56,5 @@ Ensure I save the subclass models each time, so workflow could be:
 * Allow user to deselect channels (MATLAB waveform plots). This triggers those channels to be deleted from the trace metrics df.
 * Allow user to define multiple event on/off times. (MATLAB waveform plots). This triggers old event to be ignored, and new events to be created, and added to the queue for computing metrics. Any phase picks, locations, magnitudes within timewindow of a new event need to be copied too.
 * Allow user to pick phases (MATLAB waveform plots). This will positively identify as earthquake, not rockfall.
+
+
