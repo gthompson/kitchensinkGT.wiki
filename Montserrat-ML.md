@@ -21,22 +21,45 @@ Beyond this, a goal is to label at least 100 events of each class for each phase
 
 This includes:
 1. Converting Seisan waveform (WAV) files to MiniSEED.
-1. Seisan S-files to ObsPy Catalog objects and CSV files. S-files are in Nordic format
-1. Seisan calibration and RESP files to stationXML.
+1. Converting Seisan S-files to ObsPy Catalog objects and CSV files. S-files are in Nordic format.
+1. Converting Seisan calibration and RESP files to stationXML.
 
-01_seisandb_classifications: translates VOLCANO.DEF if it exists.
+`01_get_seisan_classifications`: generates the standard D, R and L main classes allowed by Seisan, but if VOLCANO.DEF exists, adds the local subclasses contained therein also. Saved as seisandb_classes.csv.
 
-02_index_seisandb: Create two indexes. One that maps all Sfiles to their corresponding WAVfiles, indicating if they exist. And another mapping all WAVfiles to their corresponding S-files. This is trickier because WAV files might not have the same time as the S-file. But the goal should be that we can easily identify S-files without existing WAV files, and vice versa. The index file creator can also detect the presence of other files including PNG files, PICKLE files, corrected/enhanced MSEED files, and trace level and event level CSV files. 5. Implement an index for each event in the Seisan database. This should log every Sfile, every WAV file, and have links to and from each. Thus, when any WAV file is examined, the corresponding Sfile can be found. And vice versa. It should also track the existence of other products, like log files, PNG files, Pickle files, CSV files, and track whether an event has been reviewed, and its corresponding classification percentages and weight.index the S-files and WAV files in both directions (sfile_index.csv). the S-file index file contains paths for up to 2 WAV files (when data are corrected, these links are updated) and bools that indicate if they exist, and columns for the original mainclass and subclass and a columns for each acceptable mainclass and subclass (the latter from volcano_def.csv) and a corresponding percentage probability, a weight, and a checkbox marking if the event has been reclassified, and another checkbox if it needs to be split. and create a separate index of calibration files (wavfile_index.csv). finally, make an index of all traceIDs found in WAV files, calibration files, and S-files (originalTraceID_index.csv). Since those in the calibration files and particularly S-files are not fully qualified NSLC, these should be selected from the available traceIDs from the WAV file. Also record the earliest and latest occurrence of each traceID. a separation index of all mainclass/subclass is also given, with a count of each. this can be optionally restricted to just S-files that map to a WAV file. it should be easy to see which WAV files have not been registered, or which S-files have no linked or existing WAV files.
+`02_index_seisandb`: Create five indexes: 
+1. `index_sfile2wavfile.csv`: maps all Sfiles to their corresponding WAVfiles (maximum 2 for MVO), indicating if they exist. And whether phase arrivals, locations, magnitudes and AEF data lines exist. Once generated, check if any WAVfiles occur more than once, generating this as a report, indicating duplicate S-files, and resolve these conflicts before generating the next index.
+1. `index_wavfile2sfile.csv`: maps all WAVfiles to their corresponding S-files. This is trickier because WAV files might not have the same time as the S-file. At MVO, we allowed up to a 15-second difference in trigger time between analog and digital seismic networks, though this was likely arbitrary and largely dependent on the PRETRIGGER time window each STA/LTA associator was configured with, which differed on each network and changed through time. Compute and log the gap/overlap (in seconds) compared to previous WAV file time window and attempt to use this information to flag adjacent WAVfiles that might be the same event, generating this as a report. In the current case, we only intend to compute metrics and perform supervised learning WAV files from the digital seismic network. But if we also put WAV files from the analog seismic network in there, we could get a more useful report and also the ASN WAV filenames could help find the corresponding Sfiles for the DSN WAV files too.
+1. `index_wavfile_original_traceID.csv`: an index of all traceIDs found in WAV files, detailing the earliest and latest occurrence of each traceID and the count, and the sample rate of each, and the correct NSLC trace ID according to SEED nomenclature. Each time the sample rate changes, or the original NSLC changes but maps to the same SEED-compliant NSLC, the location code should probably change to reflect a different configuration. For example, a possible format is: YYYY-MM-DD, (count for) traceID1, (count for) traceID2, ... This would be a convenient dataframe to work with.
+1. `index_sfile_original_traceID.csv`: an index of all traceIDs found in S-files (phase arrivals), detailing the earliest and latest occurrence of each traceID and the count, or each day they are found. These are not fully qualified NSLC trace IDs.
+1. `index_respfile_original_traceID.csv`: an index of all traceIDs found in instrument response metadata files, detailing the earliest and latest occurrence of each traceID and the count, or each day they are found. If multiple original traceIDs map to the same SEED-compliant trace ID, but have different instrument responses, they should perhaps be given different location codes. Somehow this needs to work with changes in the wavfile IDs.
 
-03_seisandb2counts: produce counts of how many times each traceID appears as a function of time (events). also how many S-files have no corresponding WAV-files, and vice versa.
+With these indices, it should be possible to:
+* see which WAV files have not been registered, 
+* see which S-files have no linked or existing WAV files,
+* see which traceIDs are most common for any given time period (if all days logged)
+* decide what logic rules are needed to convert traceIDs from their original form in WAV files, S files and instrument response files into SEED-compliant trace IDs in the Pickle files and CSV files.
 
-04_seisandb_fixtraceid. translate all traceIDs in the index using a given function. this updates originalTraceID_index.csv. After execution, this file should be manually checked and can be hand edited before it is applied in later steps.
+Note: `index_sfile2wavfile.csv` could also track the following, though this may then start to look a lot like the catalog CSV file:
+* the existence of (perhaps using bools since filenames have a fixed pattern): 
+>* PNG files (e.g. raw/corrected seismic/infrasound channels), 
+>* PICKLE files, 
+>* event CSV file,
+* original mainclass and subclass,
+* whether event has been reviewed/reclassified (boolean)
+* columns for each acceptable mainclass and subclass (the latter from volcano_def.csv) and a corresponding percentage probability,
+* weight (a visual judgment of signal clarity),
+* whether an event appears to be real but subclass is unknown, unclassified, or unclassifiable (or 'u' may be an acceptable subclass)
+* whether event needs to be split (boolean),
+* whether event should be deleted (boolean)
 
-05_qc_seisanwav: quality check the WAV files in the seisan DB. Optionally apply this to linked WAV files only, and/or certain traceIDs only. update the index files. There is no output - Trace.stats.metrics are updated, but Trace objects can optionally be saved to Pickle files, or Trace.stats.metrics can be saved to traceCSV files.
 
-06_seisancal2stationxml: attempt to convert all Seisan calibration and RESP files in the CAL directory to stationXML. TraceIDs will be fixed according to originalTraceID_index.csv. Then assemble them into either a single stationXML file, or one per trace id, stored back in the CAL directory. create a new index fixedTraceID_index.csv that maps each fixed TraceID to the corresponding stationXML file.
+`03_seisandb_fixtraceid`. translate all traceIDs in the index using a given function. this updates originalTraceID_index.csv. After execution, this file should be manually checked and can be hand edited before it is applied in later steps.
 
-07_correct_seisandb: attempt to apply instrument corrections from stationXML files to translate traces from WAV files. by default, omit any traces that have quality=0. by default, only retain corrected traces. optionally save them as MSEED or Pickle files. update the standard Miniseed metrics.
+`04_qc_seisanwav`: quality check the WAV files in the seisan DB. Optionally apply this to linked WAV files only, and/or certain traceIDs only. update the index files. There is no output - Trace.stats.metrics are updated, but Trace objects can optionally be saved to Pickle files, or Trace.stats.metrics can be saved to traceCSV files.
+
+`05_seisancal2stationxml`: attempt to convert all Seisan calibration and RESP files in the CAL directory to stationXML. TraceIDs will be fixed according to index_originalTraceID_index.csv. Then assemble them into either a single stationXML file, or one per trace id, stored back in the CAL directory. create a new index fixedTraceID_index.csv that maps each fixed TraceID to the corresponding stationXML file.
+
+`06_correct_seisandb`: attempt to apply instrument corrections from stationXML files to translate traces from WAV files. by default, omit any traces that have quality=0. by default, only retain corrected traces. optionally save them as MSEED or Pickle files. update the standard Miniseed metrics.
 
 ## 2. Compute metrics on each waveform
 
