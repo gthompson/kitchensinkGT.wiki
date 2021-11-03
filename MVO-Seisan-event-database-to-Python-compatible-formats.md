@@ -101,4 +101,8 @@ The event-level CSV file could track:
 > * trace deleted (if quality or weight are zero)
 > * other trace metrics
 
-[[Improvements]]
+# To do
+* Test whether a pickle file is larger than a corresponding Miniseed and pickle file just containing metrics. Or can metrics all be stored in a CSV, using tracemetrics2csv and csv2tracemetrics? I could then wrap this with libseisGT.StreamWrite and libseisGT.StreamRead.
+* Test whether writing each trace to a separate Miniseed file, and loading them again, is significantly slower than saving a whole stream to miniseed and loading it again.
+* Ensure traces are being corrected.
+* Ensure ampengfft and spectrograms are (also?) computed on corrected traces
