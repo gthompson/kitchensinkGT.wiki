@@ -52,20 +52,5 @@ Beyond this, a goal is to label at least 100 events of each class for each phase
 
 An important question is whether only uncorrected traces, only corrected traces, or whether a mixture of uncorrected and corrected traces, should be used for supervised learning. An argument for uncorrected traces is poorly corrected traces could have a lower similarity. An argument for corrected traces is that instrument corrections at a particular site can vary as digitizers and seismometers are swapped or reconfigured, and that corrected traces should eliminate if any influence of these providing instrument response records are complete. But given that some instrument responses are not recorded, the set of corrected traces will be smaller than the set of uncorrected traces. There isn't perhaps a good argument for mixing them, as a mixed set will still only contain the same number of traces as the uncorrected set. We could experiment by applying supervised learning to both uncorrected and corrected traces. This implies we need to create two parallel directory structures, ideally with access to the same list of labelled (i.e. reviewed/reclassified) events.
 
-# Miscellaneous
+# Improvements
 
-The event-level CSV file could track:
-* Sfile path
-* percentages for each classification
-* weight
-* overall Stream metrics, averaged from trace metrics
-* WAV DSN path
-* WAV ASN path
-* For each trace in each WAV:
-> * trace ID
-> * trace quality
-> * trace weight
-> * trace deleted (if quality or weight are zero)
-> * other trace metrics
-
-[[Improvements]]
