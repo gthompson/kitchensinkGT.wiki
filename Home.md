@@ -11,7 +11,7 @@ Projects:
 * Formats:
 >* [[Seisan event database]]
 >* [[PyMSEC format]] - Python Meta Seismic Event Catalog format
-1. Converting CALIPSO and SEA-CALIPSO data
+2. Converting CALIPSO and SEA-CALIPSO data
 1. Recovering data from MVO analog seismic network
 1. Classifying events from the MVO analog seismic network
 1. Understanding Montserrat seismicity, 1992-1996 with VDAP
