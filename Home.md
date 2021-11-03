@@ -10,4 +10,4 @@ Projects:
 
 Formats:
 * [[Seisan event database]]
-* [[PMC format]] - Python Meta Catalog format
+* [[PyMSEC format]] - Python Meta Seismic Event Catalog format
