@@ -6,7 +6,8 @@ Projects:
 
 1. Auto-reclassification of the MVO event catalog:
 * [[MVO Seisan event database to PyMSEC format]]
-* [[Montserrat ML]]
+* [[Preparing a set of labelled events from PyMSEC format]]
+* [[Applying Malfante's AAA code base]]
 
 Formats:
 * [[Seisan event database]]
