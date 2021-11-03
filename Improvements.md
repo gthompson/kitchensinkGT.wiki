@@ -1,5 +1,3 @@
-## Improvements
-
 * SeisanDB to Pickle/CSV:
 >* Extract station and volcano coordinates too.
 
