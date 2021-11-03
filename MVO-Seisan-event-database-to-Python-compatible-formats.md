@@ -68,24 +68,7 @@ At this point, we have extracted as much information as we can from Seisan.
 
 `11_seisandb_detectevents`: (optional) detect events within each waveform event file. This updates Trace.stats.metrics and corresponding Pickle and/or CSV files.
 
-# Problems with the Montserrat seismic event catalog:
-
-1. WAV files often contain multiple events.
-1. Events are often not clearly identifiable as any event class.
-1. Events can appear to be candidates for two or more event classes.
-1. There are a lot of events to process.
-
-## Solutions - implement eev.py
-* Make processing easy.
-* Allow user to skip to next event, or return to previous event.
-
-## To do
-Testing:
-* Test whether a pickle file is larger than a corresponding Miniseed and pickle file just containing metrics. Or can metrics all be stored in a CSV, using tracemetrics2csv and csv2tracemetrics? I could then wrap this with libseisGT.StreamWrite and libseisGT.StreamRead.
-* Test whether writing each trace to a separate Miniseed file, and loading them again, is significantly slower than saving a whole stream to miniseed and loading it again.
-* Troubleshoot why traces are not being corrected.
-* Allow ampengfft and spectrograms to be computed on corrected traces
-* A separate process needs to be divised for splitting marked events. Run processWAV to get updated metrics.
+# File formats
 
 The event-level CSV file could track:
 * Sfile path
