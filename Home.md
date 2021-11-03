@@ -5,7 +5,7 @@ Miscellaneous research codes, organized into projects with a common set of libra
 Projects:
 
 1. Auto-reclassification of the MVO event catalog:
-* [[MVO Seisan event database to PMC format]]
+* [[MVO Seisan event database to PyMSEC format]]
 * [[Montserrat ML]]
 
 Formats:
