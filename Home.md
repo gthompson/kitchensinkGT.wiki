@@ -4,7 +4,7 @@ Miscellaneous research codes, organized into projects with a common set of libra
 
 Projects:
 
-1. Auto-reclassification of the MVO digital seismic network event catalog:
+1. [[Auto-classification of the MVO digital seismic network event catalog]]:
 * [[MVO Seisan event database to PyMSEC format]]
 * [[Preparing a set of labelled events from PyMSEC format]]
 * [[Applying Malfante's AAA code base]]
