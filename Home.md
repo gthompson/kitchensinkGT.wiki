@@ -4,7 +4,7 @@ Miscellaneous research codes, organized into projects with a common set of libra
 
 Projects:
 
-1. [[Automatic Reclassification of Volcano Seismic Signals from Soufrière Hills Volcano, Montserrat, 1996 to 2008]]:
+1. [[Automatic Reclassification of Volcano Seismic Signals from Soufrière Hills Volcano, Montserrat, 1996 to 2008]] (AGU Fall Poster, 2021)
 2. Converting CALIPSO and SEA-CALIPSO data
 1. Recovering data from MVO analog seismic network
 1. Classifying events from the MVO analog seismic network
