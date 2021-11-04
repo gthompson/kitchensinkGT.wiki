@@ -8,6 +8,7 @@
 * Labels: Five main labels used by MVO for local volcano-seismic events: rockfall (ROC: 58%), hybrid (HYB: 19%), long-period (LPE: 11%), lp-rockfall (LP-ROC: 5.8%), and volcano-tectonic (VT: 3.1%). Others are regional (REG: 1.4%), gages (or st georges?, GAG: 0.7%)
 * Total traces: 4,072,590
 * Traces per event: Average is 18.7
+* I separately noted 235,804 S-files on hal between 1996/10/21 and 2008/10/16. 191,592 by 2004/02/16 (an end date not likely to cause problems with SRC/MVO). cum_N_sfiles = 235,804, cum_N_DSN_wavfiles = 217,290, cum_N_DSN_traces = 4,072,590, cum_N_ASN_wavfiles = 42,110, cum_N_ASN_traces = 439,569
 
 # Methods 1: From the original dataset to our dataset
 * M1.1: We computed a range of data quality and statistical and physical metrics on each waveform trace for each transient
