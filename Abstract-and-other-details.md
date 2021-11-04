@@ -1,3 +1,11 @@
+* Title: Automatic Reclassification of Volcano-Seismic Signals from Soufrière Hills Volcano, Montserrat, 1996-2008
+* Authors: Glenn THOMPSON, Alexis FALCIN, Jean-Philippe METAXIAN, Francois Beuducel
+* Poster ID: V25D-0146
+* Session: V25D - Volcano Seismology and Acoustics: Recent Advances in Understanding Volcanic Processes V Poster
+* When: Tuesday, 14 December 2021, 17:00 - 19:00
+* Where: Convention Center - Poster Hall, D-F
+* URL: https://agu.confex.com/agu/fm21/meetingapp.cgi/Paper/888700
+
 # Abstract 
 
 Seismic activity during the eruption of Soufrière Hills volcano comprised various transient signals, which were classified visually by the Montserrat Volcano Observatory (MVO), considering waveforms recorded at several stations. For 217,290 transients detected on the MVO digital seismic network between 1996/10/21 and 2008/10/16, five main classes have been identified: rockfall (ROC: 58%), hybrid (HYB: 19%), long-period (LPE: 11%), lp-rockfall (LP-ROC: 5.8%), and volcano-tectonic (VT: 3.1%). Temporal trends in the rate and energy release of these different transients (in addition to swarms and tremor) were key to short-term forecasting of eruptive activity. However, visual classification is highly subjective and non-repeatable, and the inconsistency of the catalog is a barrier to research.
