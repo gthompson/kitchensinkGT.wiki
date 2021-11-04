@@ -11,7 +11,7 @@ Eruption. Seismic monitoring best technique. Continuous data problems: need to i
 1. [[Preparing a set of labelled events from PyMSEC format]]
 1. [[Applying Malfante's AAA code base]]
 
-# [[Results]]
+# [[Poster outline including results]]
 
 # Data formats & directory structures
 * [[Seisan event database]]
