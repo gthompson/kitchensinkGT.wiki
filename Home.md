@@ -32,10 +32,15 @@ Miscellaneous research codes, organized into projects with a common set of libra
 * CSV files should be loaded into pandas DataFrame objects
 
 # Directory structures used
+
+## Continuous seismic data
 * [[SeisComP3 Data Structure]]
 * [[IRIS/PASSCAL BUD Structure]]
-* [[Seisan event database]]
 * [[Seisan continuous database]]
+* [[CSS3.0 relational database]]
+
+## Seismic event catalogs with linked segmented waveform data
+* [[Seisan event database]]
 * [[CSS3.0 relational database]]
 * [[PyMSEC format]] - Python Meta Seismic Event Catalog format 
 PyMSEC might need a better name, e.g. SeismicPandas for the CSV file formats I define.
