@@ -4,13 +4,7 @@ Miscellaneous research codes, organized into projects with a common set of libra
 
 Projects:
 
-1. [[Auto-classification of the MVO digital seismic network event catalog]]:
-* [[MVO Seisan event database to PyMSEC format]]
-* [[Preparing a set of labelled events from PyMSEC format]]
-* [[Applying Malfante's AAA code base]]
-* Formats:
->* [[Seisan event database]]
->* [[PyMSEC format]] - Python Meta Seismic Event Catalog format
+1. [[Automatic Reclassification of Volcano Seismic Signals from Soufrière Hills Volcano, Montserrat, 1996 to 2008]]:
 2. Converting CALIPSO and SEA-CALIPSO data
 1. Recovering data from MVO analog seismic network
 1. Classifying events from the MVO analog seismic network
