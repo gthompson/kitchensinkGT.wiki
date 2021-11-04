@@ -1,7 +1,7 @@
 # Introduction - previous work
 * Discuss Langer et al (2003, 2006)
 * Malfante et al. (2018) classified 109,609 transients at Ubinas volcano with a 93.5% accuracy.
-* Falcin et al. (2021) got an accuracy rate of 72% by applying AAA to 845 events labelled by OVSG (542 VT, 217 nested, 86 LP) for 2013-2018.
+* Falcin et al. (2021) got an accuracy rate of 72% by applying AAA to 845 events labelled by OVSG (542 VT, 217 nested, 86 LP) for 2013-2018. Adding hybrid and tornillo events (after Moretti et al. 2020) led to accuracy of 84%, which could have reached 86-93% but was dragged down by hybrids (64%). Detection rate was twice as good as STA/LTA used by OVSG.
 
 # Original Dataset
 * Events: 217,290 transients detected on the MVO digital seismic network between 1996/10/21 and 2008/10/16.
@@ -24,6 +24,7 @@
 * M2.4: We try different trace IDs and compare results. For each waveform, a probability is computed for each class.
 
 # Results 2:
+* Results from Paris are at [MONTSERRAT/results.csv](http://localhost:8888/edit/kitchensinkGT/PROJECTS/MontserratML/AAA-master/MONTSERRAT/results.csv). These can be compared with results obtained without the extra features I added [here](http://localhost:8888/edit/kitchensinkGT/PROJECTS/MontserratML/AAA-master/MONTSERRAT/results_without_extra_features.csv).
 * Separate models for 3 channels yield accuracies of 76-80%. 
 * If the LP-ROC class is omitted (following Langer et al, 2006), accuracy rises to 82-85%. 
 * If only VT and LP classes are considered, accuracy is 96-99%. 
