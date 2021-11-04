@@ -2,10 +2,10 @@ Welcome to the kitchensinkGT wiki!
 
 Miscellaneous research codes, organized into projects with a common set of libraries. This is just where I actively work, before packing codes up for release when publishing papers, datasets etc.
 
-Projects:
+# Projects
 
 1. [[Automatic Reclassification of Volcano Seismic Signals from Soufrière Hills Volcano, Montserrat, 1996 to 2008]] (AGU Fall Poster, 2021)
-2. Converting CALIPSO and SEA-CALIPSO data
+1. Converting CALIPSO and SEA-CALIPSO data
 1. Recovering data from MVO analog seismic network
 1. Classifying events from the MVO analog seismic network
 1. Understanding Montserrat seismicity, 1992-1996 with VDAP
@@ -18,3 +18,24 @@ Projects:
 1. SHAARC. Various non-sensitive codes that might be useful for this project.
 1. SteveKrupa. Includes useful workflow for quantifying PGD, PGV and PGA measurements and estimates from real and simulated earthquakes.
 1. Financial. Assorted personal finance tools, none of which contain any personal info. 
+
+# Data formats used
+* For seismic waveform files: MiniSEED is target format, though sometimes have to convert from Seislog, Seisan, Reftek RT130, Nanometrics Apollo, SUDS WVM and DMX, etc.
+* For seismic event metadata: QuakeML should probably be target, but I tend to work with Seisan S-files (Nordic format), and CSS3.0 event, origin, arrival, assoc tables etc.
+* For seismic instrument response metadata: StationML should probably be target, though I have to convert from Seisan response format, RESP files, dateless SEED, SAC pole-zero etc.
+* CSV files are ideal for any waveform measurements made
+
+# Python and ObsPy classes used
+* All seismic waveform data should be read into ObsPy Stream/Trace objects
+* One or many seismic events should be read into ObsPy Catalog objects
+* All seismic instrument response metadata should be read into ObsPy Inventory objects
+* CSV files should be loaded into pandas DataFrame objects
+
+# Directory structures used
+* [[SeisComP3 Data Structure]]
+* [[IRIS/PASSCAL BUD Structure]]
+* [[Seisan event database]]
+* [[Seisan continuous database]]
+* [[CSS3.0 relational database]]
+* [[PyMSEC format]] - Python Meta Seismic Event Catalog format 
+PyMSEC might need a better name, e.g. SeismicPandas for the CSV file formats I define.
