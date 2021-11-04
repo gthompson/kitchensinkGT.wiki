@@ -1,1 +1,1 @@
-For ease, I copied the AAA repository into a folder in this repository [[here].(http://localhost:8888/tree/kitchensinkGT/PROJECTS/MontserratML/AAA-master)
+For ease, I copied the AAA repository into a folder in this repository [here].(http://localhost:8888/tree/kitchensinkGT/PROJECTS/MontserratML/AAA-master)
