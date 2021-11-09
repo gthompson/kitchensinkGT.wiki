@@ -34,6 +34,7 @@ Functions in `metrics.py`:
 >* call _band_ratio for 1-6 vs 6-11 Hz (appends a dict to tr.stats.bandratio with 'freqlims', 'RSAM_high', 'RSAM_low', 'RSAM_ratio', with the latter being a log2 ratio)
 >* call _band_ratio for 0.8-4.0 vs 4.0-16.0 Hz
 >* call _save_esam(), which rather like _ssam() produces an average spectrum but here interpolated to 0.1 Hz resolution from 0-20 Hz. For each event, a line is generated in ESAMYYYYMMDD.csv for each tr with columns id, time, and 20 amplitude values for matching frequencies from 0.0-0.1, ..., 19.9-20.0. This is meant to be used for event waveform data.
+NOTE: Could add code from eventStatistics() to compute peak time/index
 
 `signaltonoise(tr)`:
 * estimates the signal-to-noise ratio
@@ -56,8 +57,19 @@ Functions in `metrics.py`:
 
 `select_by_index_list(st, chosen)`: subsets st using indices in chosen. returns new Stream object
 
+`peak_amplitudes(st)`, returns 3 DataFrames:
+* seismic3d: vector PGD, PGV and PGA values with corresponding calib and units (of the velocity trace)
+* seismic1d: scalar PGD, PGV and PGA values with corresponding calib and units (of the velocity trace)
+* infrasound: PP (peak pressure) and PPF (1-20 Hz filtered peak pressure) with corresponding calib and units
+
 `max_3c(st)`: 
 * detrend st
 * compute peak vector amplitude of st
 
-`peak_amplitudes(st)`:
+`eventStatistics(st)` detrends st and returns a DataFrame (one row for each tr in st) which contains:
+* id - tr.id
+* peakamp - peak amplitude value
+* sample - index of peak amplitude
+* time - time of peak amplitude
+* energy - energy of the tr
+NOTE: This was written for MiamiLakes, but has some overlap with ampengfft(). That could be a step towards creating PyMSEC for Miami Lakes project events from the Seisan database.
