@@ -9,6 +9,8 @@ correct_nslc(tr.id, Fs, shortperiod=False): Contains current best logic to map M
 
 inventory_fix_id_mvo(inv):  Contains current best logic to map inventory objects from MVO Seisan response files to SEED-compliant tr.id. Returns modified inv (not in-place).
 
+this_inv = load_mvo_inventory(tr, CALDIR): Looks for xmlfile matching CALDIR/station.MV.$sta..$matchcode*$component.xml, e.g. station.MV.MBWH..[ES]*Z.xml for MV.MBWH..SHZ (or station.MV.MBGB..[BH]*Z.xml for MV.MBGB..BHZ)
+
 change_last_sample(tr): Cuts off last 2 samples, Trace object modified in-place.
 
 swap32(): Changes the endianness of samples.
