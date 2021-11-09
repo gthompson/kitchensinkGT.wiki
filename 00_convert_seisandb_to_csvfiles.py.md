@@ -32,11 +32,22 @@ WAV2picklefile():
 >* Call [[libMVO]].load_mvo_inventory() if bool_correct_data True
 >* Call [[metrics]].process_trace()
 >* Check Trace has at least 1000 samples (or set tr.stats.quality_factor = 0)
-* Loop over Trace objects again:
->* Remove trace objects with quality factor <=0
+* Loop over Trace objects again and remove trace objects with quality factor <=0
 * Write pickle file if Stream object has Trace objects
 * Return Stream object
 
-libMVO.fix_trace_id():
+Stream2logfile() pretty prints tr.stats to a log file.
 
-libMVO.load_mvo_inventory()
+Stream2png() saves seismic and infrasound PNG files, if they do not already exist.
+
+add_ampengfft_metrics(st):
+* calls IceWeb.icewebSpectrogram(st) and returns an IceWeb spectrogram object, iwsobj
+* precomputes the spectrograms
+* computes the amplitude spectrum
+* calls ampengfft
+
+plot_spectrograms() plots free scale and fixed scale spectrogram plots, saves to PNG files.
+
+metrics2tracedf():
+
+tracedf2eventdf():
