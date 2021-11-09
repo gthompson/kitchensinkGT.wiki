@@ -13,4 +13,4 @@ Functions in `libMVO.py`:
 
 `change_last_sample(tr)`: Cuts off last 2 samples, Trace object modified in-place.
 
-swap32(): Changes the endianness of samples.
+`swap32()`: Changes the endianness of samples.
