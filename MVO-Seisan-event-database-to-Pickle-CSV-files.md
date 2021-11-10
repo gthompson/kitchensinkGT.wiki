@@ -13,4 +13,5 @@ What we will do here is go through the various codes in the MontserratML directo
 >* processWAV() is replaced by examineWAV(), which just modifies the products list and replaces WAV2picklefile() with wav2stream().
 >* processSeisanYearMonth() is replaced with examineSeisanYearMonth(). The same input arguments are used. But much of the code from the former is missing, suggesting it may have been edited more recently.
 *> main() also appears to have parts missing here that are in `00_convert_seisandb_to_csvfiles.py`.
+
 **In conclusion, it seems we may wish to consider merging elements of this code into `00_convert_seisandb_to_csvfiles.py`, if we want to process uncorrected and corrected waveforms within the same workflow.**
