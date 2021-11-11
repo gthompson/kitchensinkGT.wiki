@@ -1,4 +1,7 @@
-`10_select_best_events.ipynb`: This was my first attempt to find the best N events of each class, and create an input file for ingestion into Malfante's AAA code-base. It does the following:
+1. `10_select_best_events.ipynb`: This was my first attempt to find the best N events of each class, and create an input file for ingestion into Malfante's AAA code-base. [[More details]](10_select_best_events.ipynb)
+1. `10_select_best_events.py` was exported from `10_select_best_events.ipynb` at some point. Not clear which is more current. But not important because we also have...
+
+It does the following:
 * Calls read_volcano_def() to get a list of subclasses allowed by Seisan
 * Creates a list of subclasses allowed for ML
 * Reads `catalog_all.csv` if it exists and subsets the DataFrame to certain columns. Otherwise, it calls build_master_event_catalog() on `catalog_all_original.csv`. Either way, the catalog DataFrame is dfall.
