@@ -26,7 +26,6 @@ The notebook has some additional sections to:
 * there must have been a bug where sometimes say when subclass=r but new_subclass=h, still had r=100 and needed to change this to r=0. 
 * a test subset of dfall by columns
 
-
 `10_select_best_events.py` was exported from `10_select_best_events.ipynb` at some point. Not clear which is more current. But not important because we also have:
 
 `11_select_best_events_one_at_a_time.ipynb` and `12_select_best_events_one_at_a_time.py`. It looks like the latter was exported from the former on 2021/08/04 but not edited thereafter, while the former has been edited. So we go with the former. A big difference is that all functions have been moved to `libMontyML.py`. These are: read_volcano_def(), build_master_event_catalog(), parse_STATION0HYP(), qc_event(), get_weighted_fingerprints(), save_fingerprints(), remove_marked_events(), to_AAA(), and report_checked_events(). The main body of the program is otherwise similar to `10_select_best_events.ipynb`. It:
@@ -42,9 +41,26 @@ The notebook has some additional sections to:
 * to_AAA() is then called on this subsetted catalog, and writes out `aaa_labelled_events.csv` 
 * report_checked_events() is called to give information about the events reclassified so far
 
-
 Some other sections in this code:
-* (useful for merging catalog from laptop with catalog on Hal) merge one catalog into another
+* (useful for merging catalog from laptop with catalog on Hal) merge one catalog into another:
+<pre>
+# When I work on hal, I will want to build a full catalog 
+# from all the event CSV files. But I would lose my checked events.
+# So this is how I took care of that before.
+# 1. Move the catalog file to a new name, e.g. MVOE_catalog_previous.csv
+# 2. Move the original catalog file also, e.g. MVOE_catalog_original_previous.csv
+# 3. Run the code above but with iterate=False
+# 4. Now we should have a new MVOE_catalog_original.csv. 
+#    Copy that to MVOE_catalog.csv
+# 5. Now we need to update the newest catalog using the oldest. 
+#    Any rows with matching file times should be replaced
+print(dfall.path)
+
+oldcatfile = 'MVOE_catalog_previous.csv'
+newcatfile = 'MVOE_catalog.csv'
+newcat = pd.read_csv(newcatfile)
+newcat.update(pd.read_csv(oldcatfile))
+newcat.to_csv('MVOE_catalog.csv')</pre>
 * sometimes multiple S-files point to same WAVfile. this creates a many-to-many relationship. `reawav_MVOE_YYYYDD.csv` establishes the link between each S-file and each DSN WAV-file. (Better might be Sfile, SfileTime, DSNWavfile, DSNWavFileTime, ASNWavfile, ASNWavFileTime -> add to issues). A lengthy code here looks for rows in `catalog_all.csv` with matching filetime (I think this comes from DSN WAV-file). If there is a match:
 >* S-file is read, including up to two Wavfile objects, which have their own filetime.
 >* earliest Wavfile filetime is selected.
@@ -54,4 +70,4 @@ Some other sections in this code:
 >* if this row checked, change last row new_subclass to match this new_subclass, and update all the subclass percentages to match too
 >* mark the current row for deletion, since we know the reclassification has been applied to both, and they refer to the same DSN WAV-file. the only difference can be in the S-file (we want the first), and the original main class and subclass (we chose values from the current row, not sure why).
 * remove rows marked for deletion and write to `catalog_unique.csv` (result is 17,489 unique rows from laptop)
->* if either row was reclassified (new_subclass is set), 
+
