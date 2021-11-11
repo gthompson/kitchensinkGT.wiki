@@ -1,6 +1,8 @@
 1. `10_select_best_events.ipynb`: This was my first attempt to find the best N events of each class, and create an input file for ingestion into Malfante's AAA code-base. [[More details]](10_select_best_events.ipynb)
 1. `10_select_best_events.py` was exported from `10_select_best_events.ipynb` at some point. Not clear which is more current. But not important because we also have...
-1. `11_select_best_events_one_at_a_time.ipynb` and `12_select_best_events_one_at_a_time.py`. It looks like the latter was exported from the former on 2021/08/04 but not edited thereafter, while the former has been edited. So we go with the former. A big difference is that all functions have been moved to `libMontyML.py`. These are: read_volcano_def(), build_master_event_catalog(), parse_STATION0HYP(), qc_event(), get_weighted_fingerprints(), save_fingerprints(), remove_marked_events(), to_AAA(), and report_checked_events(). The main body of the program is otherwise similar to `10_select_best_events.ipynb`. It:
+1. `11_select_best_events_one_at_a_time.ipynb` and `12_select_best_events_one_at_a_time.py`. It looks like the latter was exported from the former on 2021/08/04 but not edited thereafter, while the former has been edited. So we go with the former. A big difference is that all functions have been moved to `libMontyML.py`. These are: read_volcano_def(), build_master_event_catalog(), parse_STATION0HYP(), qc_event(), get_weighted_fingerprints(), save_fingerprints(), remove_marked_events(), to_AAA(), and report_checked_events(). The main body of the program is otherwise similar to `10_select_best_events.ipynb`.
+
+Details of `11_select_best_events_one_at_a_time.ipynb`:
 * Calls read_volcano_def() to get a list of subclasses allowed by Seisan
 * Creates a list of subclasses allowed for ML
 * Reads `MVOE_catalog.csv` if it exists and subsets the DataFrame to certain columns. Otherwise, it calls build_master_event_catalog() on `MVOE_catalog_original.csv`. Either way, the catalog DataFrame is dfall.
@@ -12,6 +14,8 @@
 * remove_marked_events() is called, which subsets the catalog
 * to_AAA() is then called on this subsetted catalog, and writes out `aaa_labelled_events.csv` 
 * report_checked_events() is called to give information about the events reclassified so far
+
+See [[libMontyML.py]] for more details about these functions.
 
 Some other sections in this code:
 * (useful for merging catalog from laptop with catalog on Hal) merge one catalog into another:
