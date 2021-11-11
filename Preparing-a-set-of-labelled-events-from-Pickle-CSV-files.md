@@ -70,4 +70,81 @@ newcat.to_csv('MVOE_catalog.csv')</pre>
 >* if this row checked, change last row new_subclass to match this new_subclass, and update all the subclass percentages to match too
 >* mark the current row for deletion, since we know the reclassification has been applied to both, and they refer to the same DSN WAV-file. the only difference can be in the S-file (we want the first), and the original main class and subclass (we chose values from the current row, not sure why).
 * remove rows marked for deletion and write to `catalog_unique.csv` (result is 17,489 unique rows from laptop)
+<pre>
+import os, sys
+import pandas as pd
+LIBpath = os.path.join( os.getenv('HOME'),'src','kitchensinkGT', 'LIB')
+sys.path.append(LIBpath)
+import seisan_classes
+SEISAN_DATA = os.path.join( os.getenv('HOME'),'DATA','MVO')
+DB = 'MVOE_'
 
+def sfile2spath(sfile):
+    parts = sfile.split('.S')
+    YYYY = parts[1][0:4]
+    MM = parts[1][4:6]
+    spath = os.path.join(SEISAN_DATA, 'REA', DB, YYYY, MM, sfile) 
+    return spath    
+
+catfile = 'catalog_all.csv'
+dfall = pd.read_csv(catfile)
+
+print('Number of rows %d' % len(dfall))
+print('Number of unique filetimes %d' % len(dfall['filetime'].unique()))
+print('Number of unique paths %d' % len(dfall['path'].unique()))
+
+for i,row in dfall.iterrows():
+    if i>0:
+        if row['delete']==True:
+            continue
+        if row['filetime']==lastrow['filetime']:
+            rows=[lastrow, row]
+            
+            # Fix the S-file path. Sometimes we have two S-files that point to same DSN MVO WAVfile.
+            # We have to examine both S-files, and determine what name they should have based on the WAVfiles
+            # they point to. The key is the first WAVfile in time. Then we ultimately drop the later S-file.
+            predicted_sfilepath = ""
+            first_wavfile = None
+            for r in rows:
+                sfilepath = sfile2spath(r['sfile'])
+                sfileobj = seisan_classes.Sfile(sfilepath, use_mvo_parser=True)
+                for wavfile in sfileobj.wavfiles:
+                    if not first_wavfile:
+                        first_wavfile = wavfile
+                    if first_wavfile.filetime > wavfile.filetime:
+                        first_wavfile = wavfile
+            predicted_sfilepath, was_found = first_wavfile.find_sfile(mainclass=sfileobj.mainclass[0])  
+            dfall.loc[lasti, 'sfile'] = os.path.basename(predicted_sfilepath)
+            
+            # Fix the subclass
+            if row['subclass']!=lastrow['subclass']:
+                sfileobj = seisan_classes.Sfile(sfilepath, use_mvo_parser=True)
+                dfall.loc[lasti, 'mainclass'] = sfileobj.mainclass
+                dfall.loc[lasti, 'subclass'] = sfileobj.subclass
+                
+            # If either event was checked, assume the new_subclass is correct
+            keep = lasti
+            if dfall.loc[lasti, 'checked'] == False:
+                dfall.loc[lasti, 'new_subclass'] = sfileobj.subclass
+            if dfall.loc[i, 'checked'] == True:
+                dfall.loc[lasti, 'new_subclass'] = dfall.loc[i, 'new_subclass']
+                for subclass in ['R', 'r', 'e', 'l', 'h', 't']:
+                    dfall.loc[lasti, subclass] = dfall.loc[i, subclass]
+                dfall.loc[lasti, 'checked'] = True
+                dfall.loc[lasti, 'ignore'] = dfall.loc[i, 'ignore']             
+
+            # Mark the duplicate for removal    
+            dfall.loc[i, 'delete'] = 2
+            
+            # Print the modified rows of the dataframe  
+            print(dfall.loc[[lasti, i], ['sfile','subclass','new_subclass', 'checked','delete']])
+            
+    lastrow=row
+    lasti=i
+    
+# Remove duplicated rows previously marked for deletion
+dfall = dfall[dfall['delete']!=2]
+print('Number of rows %d' % len(dfall))
+
+outfile = catfile.replace('all', 'unique')
+</pre>
