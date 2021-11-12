@@ -26,8 +26,7 @@ save_fingerprints() just saves fingerprints dict to CSV files.
 qc_event(): 
 * calls _select_next_event(), which examines checked events, and picks the least common label from subclasses_for_ML. Then it extracts all matching unchecked events, and ranks them based on detection_quality, snr, and quality, in that order. Also multiples by weight, but that should always be 3 for unchecked events. Sorts in descending order and subsets the DataFrame to the first row and returns it.
 * loops over all rows (but I think there should only be 1):
-
-*> reads the picklefile, applies 0.5-25.0 Hz, 4 pole filter, and calls deconvolve_instrument_response(). This loops over each trace and, if the picklefile is not already in m/s units, it calls load_mvo_inventory() on the CAL directory which tries to return the corresponding Inventory, and then tr.remove_response() is called and then units updated.
+>* reads the picklefile, applies 0.5-25.0 Hz, 4 pole filter, and calls deconvolve_instrument_response(). This loops over each trace and, if the picklefile is not already in m/s units, it calls load_mvo_inventory() on the CAL directory which tries to return the corresponding Inventory, and then tr.remove_response() is called and then units updated.
 >* computes amplitude and energy for each tr, and stores these in dfenergy DataFrame. Could just call an existing method here.
 >* oddly a suggested_weight is then computed, but it appears to be log10 of energy/2 of the first tr if that tr is in Counts, otherwise None. So why bother correcting the data? And the focus on st[0] seems arbitrary.
 *> plot event
