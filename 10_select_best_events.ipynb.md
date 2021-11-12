@@ -18,12 +18,5 @@ It does the following:
 
 Functions defined within this code are parse_STATION0HYP(), add_station_locations(), plot_amplitude_locations(), deconvolve_instrument_response(), read_volcano_def(), build_master_event_catalog(), _count_by_subclass(), _select_best_events(), get_weighted_fingerprints(), save_fingerprints(), _merge_dataframes(), _guess_subclass(), qc_best_events(), remove_marked_events(), to_AAA(), and report_checked_events().
 
-The notebook has some additional sections to:
-* examine the variable onset of events listed in `aaa_labelled_events.csv`
-* sort `catalog_all.csv` by trigger_duration, and plot one event at a time
-* as above, but plot the detection window too
-* view events marked for splitting
-* read fingerprint files
-* subset `catalog_all.csv` for events checked but not marked to ignore, delete or split. Hopefully this logic made its way into remove_marked_events().
-* there must have been a bug where sometimes say when subclass=r but new_subclass=h, still had r=100 and needed to change this to r=0. 
-* a test subset of dfall by columns
+The notebook has some additional sections that appeared to have been migrated to [[dfall_tools.ipynb]](http://localhost:8889/notebooks/PROJECTS/MontserratML/dfall_tools.ipynb), and extended there.
+
