@@ -41,8 +41,21 @@ remove_marked_events(): subsets the catalog DataFrame to eliminate rows with del
 
 to_AAA(): 
 * subsets catalog DataFrame on checked events
-* eliminates labels with less than 10 events, those remaining are included_subclasses
+* eliminates labels with less than 10 events, those remaining are included_subclasses, and merged into dfAAA
+* columns renamed: twin->length, new_subclass->class
+* subsetted on columns class, year, month, day, hour, minute, second, length, path
+* WAV-files optionally copied to /new/path/class/WAVfile
+* dfAAA written to CSV
 
 report_checked_events():
+* subsets df on checked events
+* reports:
+>* number of checked events
+>* number of classified events after those flagged to ignore, delete or split removed
+>* number of events by label in subclasses_for_ML
+>* total number of events matching subclasses_for_ML
+>* total number of reclassified events (different label than original)
+>* total number of events that were correctly classified
+>* error rate
 
 Others:
