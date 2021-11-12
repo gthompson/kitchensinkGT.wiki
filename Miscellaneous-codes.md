@@ -14,26 +14,14 @@
 * cum_N_DSN_traces, 
 * cum_N_ASN_wavfiles,
 
-`seisanDBwrappers.py` may be an obsolete library. It contains the following definitions:
-* def get_sfile_list(SEISAN_DATA, DB, startdate, enddate): 
+`seisanDBwrappers.py` may be an obsolete library from my 2019 ML work, with some July 2021 additions, before I made better workflows. Here are potentially useful functions:
 * def generate_monthly_csv(mm, flag_sfiles_only=False):
+>* reads S-files and connected WAV-files and AEF-files, writes monthly CSV files. Useful if I need to read AEF files later?
 * def sfilecsv_daycount(list_of_csv_files):
-* def generate_monthly_wav_csv(mm):
-* def wav_to_picklefile(wavfile):
+>* count files of different classes by day
 * def resp2stationxml(SEISAN_DATA, montserrat=False):
-*     We still have the problem that once corrected, an inventory could contain definitions for say MV.MBGH..BHZ and MV.MBGH..HHZ.
-* def seisanfap2stationxml(fapfile, stationXMLfile):
-* def create_event_picklefiles(SEISAN_DATA, DB, YYYY, MM, shortperiod, MAX_FILES_TO_PROCESS=999999):
-* def create_event_spectrograms(SEISAN_DATA, DB, YYYY, MM):                       
-* def pickle2csv(SEISAN_DATA, DB, YYYY, MM, MAX_FILES_TO_PROCESS=999999):
-* def create_catalog_website(SEISAN_DATA, DB, YYYY, MM):                       
+>* convert a resp file to stationXML
+* def create_event_spectrograms(SEISAN_DATA, DB, YYYY, MM):  
+>* leverages IceWeb package                     
+* def create_catalog_website(SEISAN_DATA, DB, YYYY, MM):                   
 * def build_event_webpage(allwebpages, c, streamdf=None, streamplot=None, sgramplot=None, csv=None):
-* def summarize_each_event(SEISAN_DATA, DB, YYYY, MM):
-* def events_from_channel_detections(st): 
-* def sfiles2csv(SEISAN_DATA, DB, startdate, enddate, csvfile, MAXFILES=99999):
-* def processREAfiles(SEISAN_DATA, DB, YYYY, MM, MAXFILES=3):
-* def processSeisanYearMonth(SEISAN_DATA, DB, YYYY, MM, MAXFILES=999999):
-* def processSeisanYearMonth2(SEISAN_DATA, DB, YYYY, MM, MAXFILES=999999):
-* def processWAVfiles(SEISAN_DATA, DB, YYYY, MM, MAXFILES=3):
-* def choose_best_events(SEISAN_DATA, NUM_EVENTS, mainclass, subclass):
-* def processWAV(wavfile, shortperiod=False, correct_data=False, make_png_files=False):
