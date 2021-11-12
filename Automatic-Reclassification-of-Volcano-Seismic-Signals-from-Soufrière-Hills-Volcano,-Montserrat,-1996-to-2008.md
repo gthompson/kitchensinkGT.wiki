@@ -8,6 +8,8 @@ Eruption. Seismic monitoring best technique. Continuous data problems: need to i
 1. [[Preparing a set of labelled events from Pickle/CSV files]]
 1. [[Applying Malfante's AAA code base]] 
 
+[[Miscellaneous codes]]
+
 # Desired project workflow
 (Major refactoring would be necessary)
 1. [[MVO Seisan event database to PyMSEC format]]
