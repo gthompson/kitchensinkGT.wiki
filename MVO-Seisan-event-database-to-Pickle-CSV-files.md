@@ -20,6 +20,12 @@ What we will do here is go through the various codes in the MontserratML directo
 >* Read each reawav_MVOE_YYYYMM.csv file into DataFrames
 >* concatenate these DataFrames together
 >* drop duplicate lines
+(new piece of code added 2021-11-16, see [[https://github.com/gthompson/kitchensinkGT/issues/18]])
+>* eliminate lines with non-unique S-file/WAV-file path combinations (they can differ in class, and rounding errors on numeric metrics)
+>* loop over any lines with matching WAV-file path but different S-file names (files with MVO/DSN and SPN/ASN WAV files)
+>>* determine the correct S-file name
+>>* remove the line(s) with the incorrect S-file names
+(back to the older code)
 >* write to reawav_MVOE_all.csv
 >* loop over all years and months
->>* select all lines for that specific year/month, and write to REA_WAV_MVOE_YYYY_MM.csv
+>>* select all lines for that specific year/month, and write back to reawav_MVOE_YYYYMM.csv (in DATA/MVO)
