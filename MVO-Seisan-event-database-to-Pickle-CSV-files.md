@@ -7,6 +7,7 @@ What we will do here is go through the various codes in the MontserratML directo
 >* if there is a linked WAV-file with 'MVO' in the filename, this indicates it comes from the MVO Digital seismic network, so then is called on it, returning the contents in a dict called eventrow. 
 >* parameters 'sfile', 'main class' and 'subclass' are added to this dict, and eventrow is then added to a list of dicts.
 >* once all S-files for the year/month have been processed, the list of dicts is turned into a DataFrame and saved as a CSV file called `reawav_MVOE_YYYYMM.csv` file.
+
 More information is given at [[00_convert_seisandb_to_csvfiles.py]]
 
 2. `01_compute_gains.py`: This appears to be an attempt to generalize `00_convert_seisandb_to_csvfiles.py` to create both uncorrected and corrected pickle files and traceCSV files. Main differences are:
