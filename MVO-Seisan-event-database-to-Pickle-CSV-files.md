@@ -18,7 +18,7 @@ More information is given at [[00_convert_seisandb_to_csvfiles.py]]
 
 **In conclusion, it seems we may wish to consider merging elements of this code into `00_convert_seisandb_to_csvfiles.py`, if we want to process uncorrected and corrected waveforms within the same workflow.**
 
-3. `02_remove_duplicates.ipynb`: Through some bugs in `00_convert_seisandb_to_csvfiles.py` (now corrected I believe - I think that is the extra code in main() and processSeisanYearMonth() mentioned in 2 above), I ended up with large numbers of lines from other years/months in the files like reawav_MVOE_YYYYMM.csv. This code eliminates those, and writes new files like REA_WAV_MVOE_YYYY_MM.csv. Algorithm:
+3. `02_remove_duplicates.ipynb`: Through some bugs in `00_convert_seisandb_to_csvfiles.py` (now corrected I believe - I think that is the extra code in main() and processSeisanYearMonth() mentioned in 2 above), I ended up with large numbers of lines from other years/months in the files like reawav_MVOE_YYYYMM.csv. This code eliminates those, and rewrites rea_MVOE_YYYYMM.csv. Algorithm:
 >* Read each reawav_MVOE_YYYYMM.csv file into DataFrames
 >* concatenate these DataFrames together
 >* drop duplicate lines
